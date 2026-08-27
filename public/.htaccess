@@ -64,6 +64,18 @@ Options -Indexes
     </Files>
 </IfModule>
 
+# Laravel Mix versions the built assets with a content-hash query string
+# (?id=<hash>), so a given asset URL never changes content. Tell browsers to
+# cache those hits for a year and skip revalidation entirely; a new release
+# writes a new hash into mix-manifest.json and therefore a new URL. The query
+# condition keeps unversioned requests (fonts, uploads, dynamic routes) on
+# their existing caching behavior.
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js|svg|png|jpe?g|gif|ico|woff2?|ttf|eot)(\.(br|gz))?$">
+        Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{QUERY_STRING} =~ /(^|&)id=[0-9a-fA-F]+/"
+    </FilesMatch>
+</IfModule>
+
 # Correct headers for the precompressed assets rewritten to above. The
 # Content-Type is restored from the real extension, the Content-Encoding is
 # declared, and proxies are told the response varies by Accept-Encoding.
