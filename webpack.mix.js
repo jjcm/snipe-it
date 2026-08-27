@@ -42,6 +42,19 @@ mix
 
 
 /**
+ * Minimal stylesheet for the unauthenticated basic layout (login, password
+ * reset, errors). Generated from real-page CSS coverage by
+ * scripts/generate-basic-css.mjs; those pages load this instead of the
+ * full all.css bundle.
+ */
+mix
+  .styles(
+    ["./resources/assets/css/basic.css"],
+    "./public/css/dist/basic.css"
+  )
+  .version();
+
+/**
  * Copy, minify and version signature-pad.css
  */
 mix

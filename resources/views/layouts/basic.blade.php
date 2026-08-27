@@ -13,7 +13,9 @@
     @include('partials.theme-mode-preflight')
 
     {{-- stylesheets --}}
-    <link rel="stylesheet" href="{{ url(mix('css/dist/all.css')) }}">
+    {{-- Signed-out pages load a coverage-generated subset of the main
+         bundle; see scripts/generate-basic-css.mjs --}}
+    <link rel="stylesheet" href="{{ url(mix('css/dist/basic.css')) }}">
 
     @include('partials.theme-mode-tenant-vars')
 
