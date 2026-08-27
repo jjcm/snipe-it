@@ -10,10 +10,18 @@
 
     <link rel="shortcut icon" type="image/ico" href="{{ ($snipeSettings) && ($snipeSettings->favicon!='') ?  Storage::disk('public')->url(e($snipeSettings->favicon)) : config('app.url').'/favicon.ico' }}">
 
+    {{-- The logo is the page's largest contentful paint element; hint it
+         from the head so its fetch starts alongside the stylesheet. --}}
+    @if (($snipeSettings) && ($snipeSettings->logo!=''))
+        <link rel="preload" as="image" href="{{ Storage::disk('public')->url('').e($snipeSettings->logo) }}">
+    @endif
+
     @include('partials.theme-mode-preflight')
 
     {{-- stylesheets --}}
-    <link rel="stylesheet" href="{{ url(mix('css/dist/all.css')) }}">
+    {{-- Signed-out pages load a coverage-generated subset of the main
+         bundle; see scripts/generate-basic-css.mjs --}}
+    <link rel="stylesheet" href="{{ url(mix('css/dist/basic.css')) }}">
 
     @include('partials.theme-mode-tenant-vars')
 
@@ -110,7 +118,9 @@
     </div>
 
     {{-- Javascript files --}}
-    <script src="{{ url(mix('js/dist/all.js')) }}" nonce="{{ csrf_token() }}"></script>
+    {{-- Signed-out pages ship a minimal dependency-free script instead of
+         the full application bundle; see resources/assets/js/snipeit-basic.js --}}
+    <script src="{{ url(mix('js/dist/basic.js')) }}" nonce="{{ csrf_token() }}"></script>
 
     @stack('js')
 

@@ -42,6 +42,19 @@ mix
 
 
 /**
+ * Minimal stylesheet for the unauthenticated basic layout (login, password
+ * reset, errors). Generated from real-page CSS coverage by
+ * scripts/generate-basic-css.mjs; those pages load this instead of the
+ * full all.css bundle.
+ */
+mix
+  .styles(
+    ["./resources/assets/css/basic.css"],
+    "./public/css/dist/basic.css"
+  )
+  .version();
+
+/**
  * Copy, minify and version signature-pad.css
  */
 mix
@@ -72,6 +85,17 @@ mix
  */
 mix
     .copy('./node_modules/chart.js/dist/Chart.min.js', 'public/js/dist')
+
+/**
+ * Minimal bundle for the unauthenticated basic layout (login, password
+ * reset, errors). Those pages don't use anything from the main all.js
+ * bundle, so they ship this tiny dependency-free script instead.
+ */
+mix
+  .js(
+    './resources/assets/js/snipeit-basic.js',
+    './public/js/dist/basic.js'
+  ).version();
 
 // Combine main SnipeIT JS files
 mix

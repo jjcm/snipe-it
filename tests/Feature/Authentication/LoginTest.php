@@ -7,6 +7,30 @@ use Tests\TestCase;
 
 class LoginTest extends TestCase
 {
+    public function test_login_page_renders()
+    {
+        User::factory()->create();
+
+        $this->get('/login')->assertOk();
+    }
+
+    public function test_login_page_ships_minimal_entry_assets()
+    {
+        User::factory()->create();
+
+        $response = $this->get('/login');
+
+        $response->assertOk();
+
+        // Signed-out pages load the small basic.js/basic.css entry assets
+        // instead of the full authenticated app bundle (see
+        // layouts/basic.blade.php and scripts/generate-basic-css.mjs).
+        $response->assertSee('js/dist/basic.js', false);
+        $response->assertSee('css/dist/basic.css', false);
+        $response->assertDontSee('js/dist/all.js', false);
+        $response->assertDontSee('css/dist/all.css', false);
+    }
+
     public function test_logs_failed_login_attempt()
     {
 
