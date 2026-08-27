@@ -11,7 +11,10 @@ window.$ = jQuery
  itself
  *****************************************/
 
-require("jquery-ui/dist/jquery-ui")
+// Only the sortable interaction (and the widget/mouse plumbing it depends
+// on) is used from jQuery UI — the full dist build is half a megabyte of
+// widgets nothing here calls, so require just the module we need.
+require("jquery-ui/ui/widgets/sortable")
 jQuery.fn.uitooltip = jQuery.fn.tooltip;
 require('bootstrap-less');
 require('select2');
