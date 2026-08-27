@@ -10,6 +10,12 @@
 
     <link rel="shortcut icon" type="image/ico" href="{{ ($snipeSettings) && ($snipeSettings->favicon!='') ?  Storage::disk('public')->url(e($snipeSettings->favicon)) : config('app.url').'/favicon.ico' }}">
 
+    {{-- The logo is the page's largest contentful paint element; hint it
+         from the head so its fetch starts alongside the stylesheet. --}}
+    @if (($snipeSettings) && ($snipeSettings->logo!=''))
+        <link rel="preload" as="image" href="{{ Storage::disk('public')->url('').e($snipeSettings->logo) }}">
+    @endif
+
     @include('partials.theme-mode-preflight')
 
     {{-- stylesheets --}}
