@@ -110,7 +110,9 @@
     </div>
 
     {{-- Javascript files --}}
-    <script src="{{ url(mix('js/dist/all.js')) }}" nonce="{{ csrf_token() }}"></script>
+    {{-- Signed-out pages ship a minimal dependency-free script instead of
+         the full application bundle; see resources/assets/js/snipeit-basic.js --}}
+    <script src="{{ url(mix('js/dist/basic.js')) }}" nonce="{{ csrf_token() }}"></script>
 
     @stack('js')
 

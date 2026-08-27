@@ -103,19 +103,23 @@
 
 @push('js')
     <script nonce="{{ csrf_token() }}">
-        $(document).ready(function () {
-            $("#show").click(function(){
-                $("#help-text").fadeIn(500);
-                $("#show").hide();
-                $("#hide").show();
+        (function () {
+            var show = document.getElementById('show');
+            var hide = document.getElementById('hide');
+            var helpText = document.getElementById('help-text');
+
+            show.addEventListener('click', function () {
+                helpText.style.display = '';
+                show.style.display = 'none';
+                hide.style.display = '';
             });
 
-            $("#hide").click(function(){
-                $("#help-text").fadeOut(300);
-                $("#show").show();
-                $("#hide").hide();
+            hide.addEventListener('click', function () {
+                helpText.style.display = 'none';
+                show.style.display = '';
+                hide.style.display = 'none';
             });
-        });
+        })();
     </script>
 @endpush
 

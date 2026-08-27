@@ -73,6 +73,17 @@ mix
 mix
     .copy('./node_modules/chart.js/dist/Chart.min.js', 'public/js/dist')
 
+/**
+ * Minimal bundle for the unauthenticated basic layout (login, password
+ * reset, errors). Those pages don't use anything from the main all.js
+ * bundle, so they ship this tiny dependency-free script instead.
+ */
+mix
+  .js(
+    './resources/assets/js/snipeit-basic.js',
+    './public/js/dist/basic.js'
+  ).version();
+
 // Combine main SnipeIT JS files
 mix
   .js(
